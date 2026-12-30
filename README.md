@@ -5,6 +5,14 @@
 
 ![DSH 余额提醒](screenshot.png)
 
+> v0.2.1：插件管理页标题下方的简介已同步更新；打开「插件 → DSH 余额提醒 → 设置」，顶部还有一张醒目的新功能提示卡。完整说明见下方。
+
+## 新功能提示
+
+每次发布新版本，可在「插件 → DSH 余额提醒 → 设置」tab 顶部用醒目的绿色提示卡展示该版本的更新内容。点击「我知道了」后，本机记住已读版本；下次发布新版本时会再次出现。
+
+维护方式：发版时在 `client.js` 的 `WHATS_NEW` 中为新版本号添加条目，并在 `zh` / `en` 文案中补充对应提示文字。
+
 ## 功能
 
 - **常驻余额条**：显示充值余额 + 赠金合计，支持手动「刷新」。
@@ -33,7 +41,7 @@
 ### 方式二：直接安装 tarball（访问 GitHub 不稳定时用）
 
 ```
-dsh plugin add "https://cdn.jsdelivr.net/gh/AdyVany/dsh-balance-reminder@main/dist/dsh-balance-reminder-0.2.0.tgz"
+   dsh plugin add "https://cdn.jsdelivr.net/gh/AdyVany/dsh-balance-reminder@main/dist/dsh-balance-reminder-0.2.1.tgz"
 ```
 
 ### 方式三：本地开发
