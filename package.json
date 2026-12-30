@@ -1,6 +1,6 @@
 {
   "name": "dsh-balance-reminder",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Always-visible DeepSeek balance bar plus low-balance reminder for the DSH Web client.",
   "author": "AdyVany",
   "repository": {
@@ -46,7 +46,7 @@
     }
   },
   "engines": {
-    "dsh": ">=0.2.0 <0.3.0"
+    "dsh": "^0.4.0-rc.2"
   },
   "keywords": [
     "dsh-plugin",
