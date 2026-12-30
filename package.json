@@ -1,7 +1,7 @@
 {
   "name": "dsh-balance-reminder",
-  "version": "0.1.1",
-  "description": "Always-visible DeepSeek balance bar plus low-balance reminder for the DSH Web client.",
+  "version": "0.2.0",
+  "description": "DeepSeek balance bar with low-balance alerts, desktop notifications, quiet hours, auto-refresh, and burn-rate estimates for DSH.",
   "author": "AdyVany",
   "repository": {
     "type": "git",
