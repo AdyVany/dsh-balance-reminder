@@ -480,6 +480,22 @@ window.__ModuleLoader__.load({
         return { version: version, locale: locale, timezoneOffsetSeconds: -new Date().getTimezoneOffset() * 60 }
       }
 
+      const readHostBalance = async function () {
+        try {
+          const response = await fetch('/balance-reminder/summary', {
+            cache: 'no-store',
+            credentials: 'same-origin',
+            headers: { accept: 'application/json' },
+          })
+          if (!response.ok) return null
+          const data = await response.json()
+          if (!data || data.ok !== true) return data && data.signedOut ? { signedOut: true } : null
+          return data
+        } catch (error) {
+          return null
+        }
+      }
+
       const refresh = function () {
         if (inFlight) return inFlight
         const account = ctx.remote && ctx.remote.account
@@ -489,6 +505,22 @@ window.__ModuleLoader__.load({
         }
         const request = (async function () {
           try {
+            const host = await readHostBalance()
+            if (host && host.signedOut) {
+              source.set({ phase: 'signed-out', at: Date.now(), normal: [], bonus: [], error: null })
+              return
+            }
+            if (host && host.ok === true) {
+              source.set({
+                phase: 'ready',
+                at: Date.now(),
+                normal: Array.isArray(host.normal) ? host.normal : [],
+                bonus: Array.isArray(host.bonus) ? host.bonus : [],
+                error: null,
+              })
+              return
+            }
+
             const result = await account.getBalance(clientMeta())
             if (!result || result.ok !== true) {
               const message = result && result.error && result.error.message ? String(result.error.message) : 'request failed'
