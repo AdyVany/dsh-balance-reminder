@@ -64,6 +64,18 @@
           "engines": {
             "dsh": "^0.4.0-rc.2"
           }
+        },
+        {
+          "version": "0.2.1",
+          "publishTimestamp": 1798622870,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/AdyVany/dsh-balance-reminder",
+            "commit": "f62b6dba070bf962710db7b765f93621e8df95bb"
+          },
+          "engines": {
+            "dsh": "^0.4.0-rc.2"
+          }
         }
       ]
     }
