@@ -12,8 +12,8 @@
         "zh": "DSH 余额提醒"
       },
       "description": {
-        "en": "Always-visible DeepSeek balance bar with low-balance reminders.",
-        "zh": "常驻显示 DeepSeek 余额，并在余额偏低时提醒。"
+        "en": "Always-visible DeepSeek balance bar with configurable thresholds, desktop alerts, quiet hours, and burn-rate estimates.",
+        "zh": "常驻显示 DeepSeek 余额，支持自定义提醒阈值、桌面通知、免打扰时段和续航预估。"
       },
       "icon": "icons/balance.svg",
       "author": "AdyVany",
@@ -48,6 +48,18 @@
             "type": "git",
             "url": "https://github.com/AdyVany/dsh-balance-reminder",
             "commit": "1c36edadb198e9ec053ad1afede3baa6451bb985"
+          },
+          "engines": {
+            "dsh": "^0.4.0-rc.2"
+          }
+        },
+        {
+          "version": "0.2.0",
+          "publishTimestamp": 1798620602,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/AdyVany/dsh-balance-reminder",
+            "commit": "dc69d9e0848e36627a8b833f4af3fc841b16f8e7"
           },
           "engines": {
             "dsh": "^0.4.0-rc.2"
