@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "DSH Balance Reminder",
-    "description": "Always-visible DeepSeek balance bar with low-balance reminders."
+    "description": "Always-visible DeepSeek balance bar with configurable low-balance alerts, desktop notifications, quiet hours, auto-refresh, burn-rate estimates, snooze, and top-up confirmation. Click the gear next to Balance at the bottom to adjust thresholds and notification settings; settings and spending samples stay on this device."
   }
 }
