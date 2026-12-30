@@ -29,7 +29,7 @@
 ### 方式二：直接安装 tarball（访问 GitHub 不稳定时用）
 
 ```
-dsh plugin add "https://cdn.jsdelivr.net/gh/AdyVany/dsh-balance-reminder@main/dist/dsh-balance-reminder-0.1.0.tgz"
+dsh plugin add "https://cdn.jsdelivr.net/gh/AdyVany/dsh-balance-reminder@main/dist/dsh-balance-reminder-0.1.1.tgz"
 ```
 
 ### 方式三：本地开发
@@ -50,8 +50,8 @@ plugin_manager install_bundle target="<本目录绝对路径>"
 
 ## 兼容性
 
-- 需要 DSH `>=0.2.0 <0.3.0`
-- 依赖 0.2.x 的 Web Client 插槽（`shell.bottom`、`shell.overlay`）和账号远程接口
+- 需要 DSH `^0.4.0-rc.2`（已适配 0.4.0-rc.2 的 Web Client 插槽、账号远程接口与 Host 连接鉴权）
+- 依赖 DSH 的 Web Client 插槽（`shell.bottom`、`shell.overlay`）和账号远程接口
 
 ## 许可
 
