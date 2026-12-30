@@ -28,6 +28,12 @@ window.__ModuleLoader__.load({
     const TOP_UP_WINDOW_MS = 2 * 60 * 60 * 1000
     const CLOCK_MS = 15 * 1000
     const ALERT_RANK = { ok: 0, warn: 1, critical: 2 }
+    const WHATS_NEW_SEEN_KEY = 'dsh-balance-reminder:whats-new-seen:v2'
+    const WHATS_NEW = {
+      '0.2.1': {
+        lines: ['whatsNewNotify', 'whatsNewSettings', 'whatsNewSnooze', 'whatsNewRunway'],
+      },
+    }
 
     const DEFAULT_SETTINGS = {
       warnBelow: 20,
@@ -120,6 +126,12 @@ window.__ModuleLoader__.load({
       lessThanMinute: '不到 1 分钟',
       notifyTestTitle: 'DSH 余额提醒',
       notifyTestBody: '桌面通知工作正常。',
+      whatsNewTitle: '新功能提示',
+      whatsNewDismiss: '我知道了',
+      whatsNewNotify: '桌面通知：余额偏低时，即使离开 DSH 窗口也能收到提醒',
+      whatsNewSettings: '自定义提醒：阈值、刷新间隔、免打扰时段都能在底栏齿轮里调整',
+      whatsNewSnooze: '稍后提醒与确认：支持 15 分钟、1 小时、明早 9 点，充值到账后会确认',
+      whatsNewRunway: '续航预估：按最近消耗速度，显示预计还能用多久',
     }
 
     const en = {
@@ -203,6 +215,12 @@ window.__ModuleLoader__.load({
       lessThanMinute: '<1 min',
       notifyTestTitle: 'DSH balance reminder',
       notifyTestBody: 'Desktop notifications are working.',
+      whatsNewTitle: "What's new",
+      whatsNewDismiss: 'Got it',
+      whatsNewNotify: 'Desktop notifications — get a low-balance alert even when DSH is out of sight',
+      whatsNewSettings: 'Custom reminders — adjust thresholds, refresh interval and quiet hours from the gear menu',
+      whatsNewSnooze: 'Snooze and confirmations — 15 minutes, 1 hour or 9:00 tomorrow; top-ups are confirmed on arrival',
+      whatsNewRunway: 'Runway estimate — see roughly how long your balance will last at the recent burn rate',
     }
 
     function readStorage(key, fallback) {
@@ -1088,6 +1106,67 @@ window.__ModuleLoader__.load({
       )
     }
 
+    /** Versioned, dismissible update notice shown in the plugin manager's Settings tab. */
+    function WhatsNewNotice(props) {
+      const t = typeof props.t === 'function' ? props.t : function (key) { return key }
+      const subject = props.subject
+      const pkg = subject && subject.kind === 'bundle' ? subject.pkg : null
+      const version = pkg && pkg.name === 'dsh-balance-reminder' ? String(pkg.version || '') : ''
+      const entry = version && Object.prototype.hasOwnProperty.call(WHATS_NEW, version) ? WHATS_NEW[version] : null
+      const [seenVersion, setSeenVersion] = React.useState(function () {
+        return readStorage(WHATS_NEW_SEEN_KEY, '')
+      })
+      if (!entry || seenVersion === version) return null
+
+      const accent = 'var(--dsw-alias-state-success-primary, #16a36a)'
+      const dismiss = function () {
+        writeStorage(WHATS_NEW_SEEN_KEY, version)
+        setSeenVersion(version)
+      }
+      return h(
+        'div',
+        {
+          style: {
+            boxSizing: 'border-box',
+            margin: '0 0 14px',
+            padding: '12px 14px',
+            border: '1px solid ' + accent,
+            borderLeft: '4px solid ' + accent,
+            borderRadius: '10px',
+            background: 'color-mix(in srgb, ' + accent + ' 12%, transparent)',
+            color: 'var(--dsw-alias-label-primary)',
+            fontFamily: 'inherit',
+          },
+          role: 'status',
+          'data-dsh-balance-whats-new': version,
+        },
+        h(
+          'div',
+          { style: { display: 'flex', alignItems: 'flex-start', gap: '10px' } },
+          h(
+            'div',
+            { style: { flex: '1 1 auto', minWidth: '0' } },
+            h(
+              'div',
+              { style: { display: 'flex', alignItems: 'center', gap: '7px', flexWrap: 'wrap' } },
+              h('span', { style: { color: accent, fontSize: '13px', fontWeight: '700', lineHeight: '20px' } }, t('whatsNewTitle')),
+              h('span', { style: { color: accent, fontSize: '11px', fontWeight: '600', lineHeight: '18px', padding: '1px 6px', border: '1px solid ' + accent, borderRadius: '999px' } }, 'v' + version),
+            ),
+            h(
+              'ul',
+              { style: { margin: '6px 0 0', paddingLeft: '18px', fontSize: '12px', lineHeight: '19px' } },
+              entry.lines.map(function (key) { return h('li', { key: key }, t(key)) }),
+            ),
+          ),
+          h('button', {
+            type: 'button',
+            style: Object.assign({}, smallButtonStyle, { flex: 'none', borderColor: accent, color: accent, fontWeight: '600' }),
+            onClick: dismiss,
+          }, t('whatsNewDismiss')),
+        ),
+      )
+    }
+
     /** Low-balance reminder card. */
     function ReminderCard(props) {
       const t = props.t
@@ -1562,6 +1641,18 @@ window.__ModuleLoader__.load({
       ctx.effect(function () {
         return ctx.locale.register(NS, { zh: zh, en: en })
       }, 'balance-reminder: dictionaries')
+
+      ctx.slots.inject('plugins.bundle.settings', function () {
+        return ctx.slots.register(
+          {
+            name: 'plugins.bundle.settings',
+            id: 'balance-reminder-whats-new',
+            order: 10,
+            locale: NS,
+          },
+          WhatsNewNotice,
+        )
+      })
 
       ctx.remoteAccess.whenAccess('account/watch', function () {
         disposed = false
